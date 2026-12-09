@@ -18,14 +18,20 @@
     "hero:media": "node scripts/generateHeroVideo.mjs"
   },
   "overrides": {
-    "ws": "^8.21.0",
+    "ws": "^8.23.0",
     "js-cookie": "^3.0.8",
     "uuid": "^11.1.1",
     "vitest": {
       "vite": "8.3.5"
     },
     "brace-expansion@^1": "^1.1.21",
-    "postcss-selector-parser": "^7.1.6"
+    "postcss-selector-parser": "^7.1.6",
+    "sucrase": {
+      "glob": "^14.0.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    }
   },
   "dependencies": {
     "@filedgr/web-core": "^0.11.1",
