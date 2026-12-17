@@ -31,6 +31,15 @@ const THEME_STORAGE_KEY = "home-record-theme";
 
 const clientId = import.meta.env.VITE_AUTH_CLIENT_ID;
 
+// Web3Auth v11 sends this logo to its server when an email code is requested,
+// and the server rejects anything that is not a public https URL. A local dev
+// server (http://localhost) therefore uses the copy on the Filedgr web app.
+const LOGO_URL = `${
+  window.location.protocol === "https:"
+    ? window.location.origin
+    : "https://app.filedgr.network"
+}/filedgr-owl.png`;
+
 const buildOptions = (resolvedTheme: ResolvedTheme): Web3AuthOptions => {
   const chainConfig = {
     chainNamespace: CHAIN_NAMESPACES.EIP155,
@@ -60,7 +69,14 @@ const buildOptions = (resolvedTheme: ResolvedTheme): Web3AuthOptions => {
     defaultChainId: chainConfig.chainId,
     uiConfig: {
       appName: "Home Record",
+      // Without these the modal shows the old owl set in the Web3Auth dashboard.
+      logoLight: LOGO_URL,
+      logoDark: LOGO_URL,
       mode: resolvedTheme,
+      theme: {
+        primary: "#1B9A85",
+        onPrimary: "#FFFFFF",
+      },
       defaultLanguage: "en",
       // uxMode is set by the provider's loginMode="redirect" below.
     },
