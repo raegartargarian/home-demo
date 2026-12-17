@@ -12,13 +12,13 @@
 // every demo.
 import { IS_PRODUCTION } from "@/shared/constants/stage";
 import {
+  FILEDGR_MODAL_CONFIG,
   Web3AuthProvider as CoreWeb3AuthProvider,
   ResolvedTheme,
   useWeb3Auth,
 } from "@filedgr/web-core/auth";
 import {
   CHAIN_NAMESPACES,
-  WALLET_CONNECTORS,
   WEB3AUTH_NETWORK,
   Web3AuthOptions,
 } from "@web3auth/modal";
@@ -62,45 +62,27 @@ const buildOptions = (resolvedTheme: ResolvedTheme): Web3AuthOptions => {
       appName: "Home Record",
       mode: resolvedTheme,
       defaultLanguage: "en",
-      // Left on the SDK default (popup) rather than following the web app to
-      // UX_MODE.REDIRECT. Redirect mode means `login()` never resolves — the
-      // tab is gone — so any caller that navigates afterwards has to stash its
-      // destination first. The web app has `postLoginDestination` and a
-      // <PostLoginRedirect> for that; this demo does not, and `AuthModal`
-      // awaits `login()`.
+      // uxMode is set by the provider's loginMode="redirect" below.
     },
-    modalConfig: {
-      connectors: {
-        [WALLET_CONNECTORS.AUTH]: {
-          label: "auth",
-          loginMethods: {
-            google: { name: "Google", showOnModal: true },
-            email_passwordless: { name: "Email", showOnModal: true },
-            apple: { name: "Apple", showOnModal: false },
-            twitter: { name: "Twitter", showOnModal: false },
-            facebook: { name: "Facebook", showOnModal: false },
-            discord: { name: "Discord", showOnModal: false },
-            farcaster: { name: "Farcaster", showOnModal: false },
-            github: { name: "GitHub", showOnModal: false },
-            reddit: { name: "Reddit", showOnModal: false },
-            line: { name: "Line", showOnModal: false },
-            kakao: { name: "Kakao", showOnModal: false },
-            linkedin: { name: "LinkedIn", showOnModal: false },
-            twitch: { name: "Twitch", showOnModal: false },
-            wechat: { name: "WeChat", showOnModal: false },
-            sms_passwordless: { name: "SMS", showOnModal: false },
-          },
-        },
-      },
-    },
+    // Google + Email, shared with the other Filedgr apps.
+    modalConfig: FILEDGR_MODAL_CONFIG,
   };
 };
+
+// HashRouter: the route is the hash, not the pathname.
+const getReturnPath = () => window.location.hash.slice(1) || "/";
 
 export const Web3AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => (
   <CoreWeb3AuthProvider
     buildOptions={buildOptions}
+    // Sign-in navigates this tab instead of opening a popup, as in
+    // filedgr-web-app. `login()` therefore never resolves for Google/email:
+    // web-core stashes the current route before leaving and
+    // <PostLoginRedirect> returns to it.
+    loginMode="redirect"
+    getReturnPath={getReturnPath}
     themeStorageKey={THEME_STORAGE_KEY}
     preserveOnLogout={[THEME_STORAGE_KEY]}
   >
