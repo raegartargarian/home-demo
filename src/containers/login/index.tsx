@@ -24,7 +24,7 @@ export const LoginPage = () => {
             Please sign in to continue
           </p>
         </div>
-        <Button onClick={login} size="lg" className="w-full">
+        <Button onClick={() => login?.()} size="lg" className="w-full">
           Sign in with Web3Auth
         </Button>
       </div>

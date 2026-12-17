@@ -14,6 +14,7 @@ import UploadRecordModal from "./containers/upload/components/UploadRecordModal"
 import UploadTray from "./containers/upload/components/UploadTray";
 import AuthModal from "./shared/components/AuthModal";
 import PageLayout from "./shared/components/PageLayOut";
+import { PostLoginRedirect } from "./shared/components/PostLoginRedirect";
 import ScrollToTop from "./shared/components/ScrollToTop";
 import { appRoutes } from "./shared/constants/routes";
 
@@ -23,6 +24,8 @@ function App() {
   }, []);
   return (
     <HashRouter>
+      <PostLoginRedirect />
+
       <AuthModal />
 
       {/* One upload modal for the whole app: the vault page and the stream
